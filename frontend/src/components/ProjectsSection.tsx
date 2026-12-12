@@ -1,179 +1,163 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FaExternalLinkAlt, FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import Magnetic from "./Magnetic";
+import { useMemo, useState } from "react";
+import { AnimatePresence, LayoutGroup, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { FaGithub, FaExternalLinkAlt, FaStar } from "react-icons/fa";
+import { projects, profile, type Project, type ProjectCategory } from "../data/portfolio";
+import SectionHeader from "./SectionHeader";
 
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  technologies: string[];
-  url: string;
-  liveUrl?: string; // Optional field for live demo link
-  image?: string;   // Optional field for hero image
-  hideLiveDemo?: boolean; // Flag to hide live demo button
-}
+const FILTERS: ("All" | ProjectCategory)[] = ["All", "Deep Learning", "Machine Learning", "Data Analytics", "Full-Stack"];
 
-const ProjectsSection = () => {
-  const [projects] = useState<Project[]>([
-    {
-      id: 1,
-      title: "Med-Predict — ML-Powered Disease Detection System",
-      description: "An intelligent healthcare support application designed to assist in early disease detection using machine learning. It features a responsive UI and automatically generates medical PDF reports.",
-      technologies: ["Python", "Streamlit", "Machine Learning", "Scikit-learn"],
-      url: "https://github.com/DjAhnaf17/Med-Predict",
-      hideLiveDemo: true
-    },
-    {
-      id: 2,
-      title: "PlotPlus — ML Property Price Predictor",
-      description: "A full-stack web application built using Flask, Machine Learning, and PostgreSQL, designed to predict property prices based on area, number of rooms, and location.",
-      technologies: ["Python", "Flask", "PostgreSQL", "Machine Learning", "HTML/CSS/JS"],
-      url: "https://github.com/DjAhnaf17/PlotPlus",
-      liveUrl: "https://plotplus.onrender.com/"
-    },
-    {
-      id: 3,
-      title: "Royal Suppliers Web Platform",
-      description: "A modern, responsive web application built for Royal Suppliers to manage operations and provide an excellent user experience.",
-      technologies: ["React", "TypeScript", "Node.js", "TailwindCSS"],
-      url: "https://github.com/DjAhnaf17/RoyalSuppliersNewWeb",
-      liveUrl: "https://royalsuppliersvnb.in/"
-    }
-  ]);
-  const [currentIndex, setCurrentIndex] = useState(0);
+const statusClass: Record<NonNullable<Project["status"]>, string> = {
+  Live: "live",
+  Research: "research",
+  "In Progress": "progress",
+};
 
-  // Automatic carousel delay
-  useEffect(() => {
-    if (projects.length === 0) return;
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % projects.length);
-    }, 5000); // 5 seconds per slide
-    return () => clearInterval(interval);
-  }, [projects]);
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  // 3D tilt that follows the pointer
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
+  const rotateX = useSpring(useTransform(my, [0, 1], [6, -6]), { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(useTransform(mx, [0, 1], [-6, 6]), { stiffness: 200, damping: 20 });
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    mx.set(x / r.width);
+    my.set(y / r.height);
     e.currentTarget.style.setProperty("--mouseX", `${x}px`);
     e.currentTarget.style.setProperty("--mouseY", `${y}px`);
   };
-
-  const nextProject = () => {
-    setCurrentIndex((prev) => (prev + 1) % projects.length);
-  };
-
-  const prevProject = () => {
-    setCurrentIndex((prev) => (prev === 0 ? projects.length - 1 : prev - 1));
+  const onLeave = () => {
+    mx.set(0.5);
+    my.set(0.5);
   };
 
   return (
-    <section id="projects" className="py-5">
-      <div className="container py-5 overflow-hidden">
-        <h2 className="display-4 fw-bold text-center mb-5">My <span className="text-gradient">Projects</span></h2>
-        
-        {projects.length > 0 ? (
-          <div className="position-relative mx-auto mt-4" style={{ maxWidth: "800px" }}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentIndex}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.5, ease: "easeInOut" }}
-                className="w-100"
-              >
-                <div 
-                  className="glassmorphism glassmorphism-spotlight h-100 p-0 d-flex flex-column overflow-hidden shadow-lg"
-                  onMouseMove={handleMouseMove}
-                  style={{ borderRadius: "15px", minHeight: "350px" }}
-                >
-                  {/* Browser Window Header */}
-                  <div className="w-100 px-3 py-2 border-bottom border-secondary d-flex align-items-center" style={{ backgroundColor: "rgba(0,0,0,0.3)" }}>
-                    <div className="d-flex gap-2">
-                      <div className="rounded-circle" style={{ width: "12px", height: "12px", backgroundColor: "#ff5f56" }}></div>
-                      <div className="rounded-circle" style={{ width: "12px", height: "12px", backgroundColor: "#ffbd2e" }}></div>
-                      <div className="rounded-circle" style={{ width: "12px", height: "12px", backgroundColor: "#27c93f" }}></div>
-                    </div>
-                    <div className="ms-3 text-muted" style={{ fontSize: "0.8rem", fontFamily: "monospace" }}>
-                      {projects[currentIndex].liveUrl ? new URL(projects[currentIndex].liveUrl).hostname : "localhost:3000"}
-                    </div>
-                  </div>
-
-                  {/* Thumbnail Mockup (Optional) */}
-                  {projects[currentIndex].image && (
-                    <div className="w-100 border-bottom border-secondary" style={{ height: "150px", objectFit: "cover", overflow: "hidden" }}>
-                      <img src={projects[currentIndex].image} alt={projects[currentIndex].title} className="w-100 h-100" style={{ objectFit: "cover" }} />
-                    </div>
-                  )}
-
-                  {/* Project Content */}
-                  <div className="p-3 p-md-5 d-flex flex-column flex-grow-1" style={{ position: "relative", zIndex: 1 }}>
-                    <h4 className="fw-bold mb-3">{projects[currentIndex].title}</h4>
-                    <p className="text-muted flex-grow-1 fs-5">{projects[currentIndex].description}</p>
-                    
-                    <div className="d-flex flex-wrap gap-2 mb-4">
-                      {projects[currentIndex].technologies.map((tech, i) => (
-                        <span key={i} className="badge bg-secondary opacity-75 fs-6">{tech}</span>
-                      ))}
-                    </div>
-                    
-                    {/* Action Button */}
-                    <div className="d-flex flex-wrap gap-3 justify-content-center mt-auto pt-4 border-top border-secondary border-opacity-50">
-                      {!projects[currentIndex].hideLiveDemo && (
-                        <Magnetic>
-                          <a href={projects[currentIndex].liveUrl || projects[currentIndex].url} target="_blank" rel="noreferrer" className="btn border-0 text-white d-flex align-items-center gap-2 px-4 shadow-lg transition" style={{ borderRadius: "30px", backgroundColor: "var(--accent-neon)" }}>
-                            Live Demo <FaExternalLinkAlt size={14} />
-                          </a>
-                        </Magnetic>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Carousel Controls */}
-            <div className="d-flex justify-content-center align-items-center gap-4 mt-4">
-              <button 
-                onClick={prevProject} 
-                className="btn btn-sm btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center"
-                style={{ width: "40px", height: "40px", borderColor: "rgba(255,255,255,0.2)" }}
-              >
-                <FaChevronLeft />
-              </button>
-              
-              <div className="d-flex gap-2">
-                {projects.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrentIndex(i)}
-                    className="btn p-0"
-                    style={{
-                      width: currentIndex === i ? "30px" : "10px",
-                      height: "10px",
-                      borderRadius: "10px",
-                      backgroundColor: currentIndex === i ? "var(--accent-neon)" : "rgba(255,255,255,0.3)",
-                      transition: "all 0.3s ease"
-                    }}
-                    aria-label={`Go to project ${i + 1}`}
-                  />
-                ))}
-              </div>
-
-              <button 
-                onClick={nextProject} 
-                className="btn btn-sm btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center"
-                style={{ width: "40px", height: "40px", borderColor: "rgba(255,255,255,0.2)" }}
-              >
-                <FaChevronRight />
-              </button>
-            </div>
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 30, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.3) }}
+      className={`project-card-wrap ${project.featured ? "featured" : ""}`}
+      style={{ perspective: 1000 }}
+    >
+      <motion.div
+        className={`project-card ${project.featured ? "featured" : ""}`}
+        onMouseMove={onMove}
+        onMouseLeave={onLeave}
+        style={{ rotateX, rotateY }}
+      >
+        <div className="d-flex justify-content-between align-items-center mb-3">
+          <span className="cat-label">{project.category}</span>
+          <div className="d-flex align-items-center gap-2">
+            {project.featured && (
+              <span className="badge-status d-inline-flex align-items-center gap-1" style={{ color: "#ffd166", borderColor: "rgba(255,209,102,.5)" }}>
+                <FaStar size={10} /> Featured
+              </span>
+            )}
+            {project.status && <span className={`badge-status ${statusClass[project.status]}`}>{project.status}</span>}
           </div>
-        ) : (
-          <div className="text-center text-muted">No projects found.</div>
+        </div>
+
+        <h3 className={`fw-bold mb-1 ${project.featured ? "display-6" : "h4"}`}>{project.title}</h3>
+        <p className="mb-3" style={{ color: "var(--accent-blue)", fontWeight: 500 }}>
+          {project.tagline}
+        </p>
+        <p className="mb-3" style={{ color: "var(--muted)", fontSize: project.featured ? "1.05rem" : ".95rem" }}>
+          {project.description}
+        </p>
+
+        {project.featured && (
+          <ul className="highlight-list">
+            {project.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
         )}
+
+        <div className="d-flex flex-wrap gap-2 mb-4 mt-auto">
+          {project.tech.map((t) => (
+            <span key={t} className="tech-chip">
+              {t}
+            </span>
+          ))}
+        </div>
+
+        <div className="d-flex align-items-center gap-4 pt-3" style={{ borderTop: "1px solid var(--card-border)" }}>
+          {project.repo && (
+            <a href={project.repo} target="_blank" rel="noreferrer" className="project-link">
+              <FaGithub /> Code
+            </a>
+          )}
+          {project.live && (
+            <a href={project.live} target="_blank" rel="noreferrer" className="project-link">
+              <FaExternalLinkAlt size={12} /> Live demo
+            </a>
+          )}
+          <span className="project-index ms-auto">{project.year}</span>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+const ProjectsSection = () => {
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+
+  const visible = useMemo(
+    () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
+    [filter]
+  );
+
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { All: projects.length };
+    projects.forEach((p) => (c[p.category] = (c[p.category] ?? 0) + 1));
+    return c;
+  }, []);
+
+  return (
+    <section id="projects" className="py-5">
+      <div className="container py-5">
+        <SectionHeader
+          eyebrow="03 · Selected work"
+          title="Featured"
+          highlight="Projects"
+          subtitle="Research prototypes, ML products and full-stack platforms, all built and shipped from my GitHub."
+        />
+
+        <LayoutGroup>
+          <div className="d-flex flex-wrap justify-content-center gap-2 mb-5" role="tablist" aria-label="Filter projects">
+            {FILTERS.filter((f) => counts[f]).map((f) => (
+              <button
+                key={f}
+                role="tab"
+                aria-selected={filter === f}
+                onClick={() => setFilter(f)}
+                className={`chip ${filter === f ? "active" : ""}`}
+                style={{ isolation: "isolate" }}
+              >
+                {filter === f && <motion.span layoutId="chip-bg" className="chip-active-bg" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
+                {f} <span className="opacity-50 ms-1">{counts[f]}</span>
+              </button>
+            ))}
+          </div>
+
+          <motion.div layout className="project-grid">
+            <AnimatePresence mode="popLayout">
+              {visible.map((p, i) => (
+                <ProjectCard key={p.title} project={p} index={i} />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </LayoutGroup>
+
+        <div className="text-center mt-5">
+          <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-outline-light rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2">
+            <FaGithub /> See everything on GitHub
+          </a>
+        </div>
       </div>
     </section>
   );

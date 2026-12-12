@@ -19,7 +19,9 @@ const ContactSection = () => {
       }
       
       // Send email directly
-      const mailtoLink = `mailto:jawwadahnaf04@gmail.com?subject=New Contact from ${formData.name}&body=Name: ${formData.name}%0AEmail: ${formData.email}%0AMessage: ${formData.message}`;
+      const subject = encodeURIComponent(`Portfolio contact from ${formData.name}`);
+      const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
+      const mailtoLink = `mailto:jawwadahnaf04@gmail.com?subject=${subject}&body=${body}`;
       window.location.href = mailtoLink;
       
       // Show success message
@@ -74,7 +76,7 @@ const ContactSection = () => {
               <span className="text-neon" style={{ textShadow: "0 0 15px rgba(255,127,80,0.4)" }}>extraordinary</span> together.
             </motion.h2>
             <motion.p variants={itemVariants} className="text-muted fs-5 mb-5">
-              Whether you have a dataset waiting to be unlocked, a production machine learning pipeline to architect, or just want to say hi—I'm all ears.
+              Internships, research collaborations, freelance ML or full-stack work, or just a chat about data. My inbox is open.
             </motion.p>
             
             <motion.div variants={itemVariants} className="d-flex align-items-center gap-3 mb-4">
@@ -103,7 +105,7 @@ const ContactSection = () => {
               </div>
               <div>
                 <h5 className="mb-0 text-adaptive">Location</h5>
-                <span className="text-muted">Global / India</span>
+                <span className="text-muted">Tamil Nadu, India · Open to remote</span>
               </div>
             </motion.div>
           </motion.div>
@@ -135,8 +137,8 @@ const ContactSection = () => {
                     >
                       <FaCheckCircle className="text-success mb-4" style={{ fontSize: "5rem", filter: "drop-shadow(0 0 20px rgba(40,167,69,0.5))" }} />
                     </motion.div>
-                    <h3 className="fw-bold mb-3">Message Received!</h3>
-                    <p className="text-muted">I've got your message and will aim to respond within 24 hours. Thanks for reaching out!</p>
+                    <h3 className="fw-bold mb-3">Almost there!</h3>
+                    <p className="text-muted">Your email app should have opened with the message ready. Just hit send, and I'll reply within 24 hours.</p>
                   </motion.div>
                 ) : (
                   <motion.form 
@@ -150,7 +152,7 @@ const ContactSection = () => {
                     
                     {status === "error" && (
                       <div className="alert alert-danger bg-transparent border-danger text-danger mb-4">
-                        Server error occurred. Please try again later.
+                        Please fill in all fields.
                       </div>
                     )}
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css';
@@ -7,6 +7,8 @@ import AboutSection from './components/AboutSection';
 import ExperienceSection from './components/ExperienceSection';
 import ProjectsSection from './components/ProjectsSection';
 import ContactSection from './components/ContactSection';
+import GitHubSection from './components/GitHubSection';
+import CommandPalette from './components/CommandPalette';
 import Footer from './components/Footer';
 
 import Navbar from './components/Navbar';
@@ -17,17 +19,35 @@ import ResumeDrawer from './components/ResumeDrawer';
 import ChatWidget from './components/ChatWidget';
 
 function App() {
-  const [isBooting, setIsBooting] = useState(true);
+  // Play the intro once per browser session; skip it for reduced-motion users.
+  const [isBooting, setIsBooting] = useState(
+    () =>
+      !sessionStorage.getItem('intro-seen') &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const finishBoot = useCallback(() => {
+    sessionStorage.setItem('intro-seen', '1');
+    setIsBooting(false);
+  }, []);
+
+  // Warm up the heavy 3D chunk while the intro plays.
+  useEffect(() => {
+    import('./components/Hero3DModel');
+  }, []);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [theme, setTheme] = useState('dark');
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') ?? 'dark');
 
   useEffect(() => {
     document.body.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    localStorage.setItem('theme', theme);
   }, [theme]);
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     setTheme(prev => prev === 'dark' ? 'light' : 'dark');
-  };
+  }, []);
+  const openResume = useCallback(() => setIsResumeOpen(true), []);
 
   // Global reading progress bar
   const { scrollYProgress } = useScroll();
@@ -37,13 +57,6 @@ function App() {
     restDelta: 0.001
   });
 
-  useEffect(() => {
-    // Inject fonts
-    const link = document.createElement('link');
-    link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700&display=swap';
-    link.rel = 'stylesheet';
-    document.head.appendChild(link);
-  }, []);
 
   return (
     <>
@@ -54,23 +67,26 @@ function App() {
       />
 
       <AnimatePresence>
-        {isBooting && <BootLoader onComplete={() => setIsBooting(false)} />}
+        {isBooting && <BootLoader onComplete={finishBoot} />}
       </AnimatePresence>
 
       {!isBooting && (
         <div className="App min-vh-100 position-relative">
+          <div className="ambient-bg" />
           <CustomCursor />
+          <CommandPalette open={isPaletteOpen} setOpen={setIsPaletteOpen} openResume={openResume} toggleTheme={toggleTheme} />
           <Terminal />
           <ChatWidget />
           <ResumeDrawer isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
-          <Navbar openResume={() => setIsResumeOpen(true)} theme={theme} toggleTheme={toggleTheme} />
-          <div style={{ paddingTop: '70px' }}>
-            <HeroSection openResume={() => setIsResumeOpen(true)} />
+          <Navbar openResume={openResume} openPalette={() => setIsPaletteOpen(true)} theme={theme} toggleTheme={toggleTheme} />
+          <main>
+            <HeroSection openResume={openResume} />
             <AboutSection />
             <ExperienceSection />
             <ProjectsSection />
+            <GitHubSection />
             <ContactSection />
-          </div>
+          </main>
           <Footer />
         </div>
       )}

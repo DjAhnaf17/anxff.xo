@@ -1,84 +1,124 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaLinkedin, FaGithub, FaWhatsapp, FaBars, FaTimes, FaSun, FaMoon } from "react-icons/fa";
+import { FaLinkedin, FaGithub, FaBars, FaTimes, FaSun, FaMoon, FaSearch } from "react-icons/fa";
 import Magnetic from "./Magnetic";
+import { profile } from "../data/portfolio";
+
 interface NavbarProps {
   openResume: () => void;
+  openPalette: () => void;
   theme: string;
   toggleTheme: () => void;
 }
 
-const Navbar = ({ openResume, theme, toggleTheme }: NavbarProps) => {
-  const [isOpen, setIsOpen] = useState(false);
+const navLinks = [
+  { name: "About", href: "#about" },
+  { name: "Journey", href: "#experience" },
+  { name: "Projects", href: "#projects" },
+  { name: "GitHub", href: "#github" },
+  { name: "Contact", href: "#contact" },
+];
 
-  // Close menu on resize to desktop
+const Navbar = ({ openResume, openPalette, theme, toggleTheme }: NavbarProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [active, setActive] = useState("#home");
+  const [scrolled, setScrolled] = useState(false);
+
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 992) {
-        setIsOpen(false);
-      }
-    };
+    const handleResize = () => window.innerWidth >= 992 && setIsOpen(false);
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
-  const closeMenu = () => setIsOpen(false);
+  // Highlight the section currently in view
+  useEffect(() => {
+    const ids = ["home", ...navLinks.map((l) => l.href.slice(1))];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`));
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Experience", href: "#experience" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" }
-  ];
-
-  const socialLinks = (
-    <div className="d-flex gap-3 mt-3 mt-lg-0 ms-lg-4 justify-content-center">
-      <Magnetic><a href="https://www.linkedin.com/in/jawwad-ahnaf-998727387" target="_blank" rel="noreferrer" className="text-white fs-5 transition hover-gradient d-inline-block p-1"><FaLinkedin /></a></Magnetic>
-      <Magnetic><a href="https://github.com/DjAhnaf17/" target="_blank" rel="noreferrer" className="text-white fs-5 transition hover-gradient d-inline-block p-1"><FaGithub /></a></Magnetic>
-      <Magnetic><a href="https://wa.me/918870073991" target="_blank" rel="noreferrer" className="text-white fs-5 transition hover-gradient d-inline-block p-1"><FaWhatsapp /></a></Magnetic>
-      <Magnetic><button onClick={toggleTheme} className="btn text-white fs-5 transition hover-gradient p-1 border-0">{theme === 'dark' ? <FaSun /> : <FaMoon />}</button></Magnetic>
-    </div>
-  );
+  const iconBtn = "btn fs-5 transition hover-gradient p-1 border-0 text-adaptive";
 
   return (
-    <motion.nav 
+    <motion.nav
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
       className="navbar navbar-expand-lg fixed-top"
-      style={{ backgroundColor: "rgba(10, 24, 61, 0.85)", backdropFilter: "blur(10px)", borderBottom: "1px solid var(--border-color)", zIndex: 1000 }}
+      style={{
+        backgroundColor: scrolled || isOpen ? "var(--nav-bg)" : "transparent",
+        backdropFilter: scrolled || isOpen ? "blur(14px)" : "none",
+        borderBottom: `1px solid ${scrolled ? "var(--border-color)" : "transparent"}`,
+        transition: "background-color .3s, border-color .3s",
+        zIndex: 1000,
+      }}
     >
-      <div className="container py-2">
-        <div className="d-flex w-100 justify-content-between align-items-center d-lg-none">
-          <span className="fw-bold fs-4 text-gradient" style={{fontFamily: 'Outfit'}}>anxff.xo</span>
-          <button 
-            className="btn text-white p-0 border-0 fs-3" 
-            onClick={() => setIsOpen(!isOpen)}
+      <div className="container py-2 d-flex align-items-center justify-content-between">
+        <a href="#home" className="fw-bold fs-4 text-decoration-none text-adaptive" style={{ fontFamily: "Outfit" }}>
+          {profile.handle.split(".")[0]}.<span className="text-neon">{profile.handle.split(".")[1]}</span>
+        </a>
+
+        {/* Desktop */}
+        <ul className="navbar-nav d-none d-lg-flex flex-row gap-4 align-items-center mb-0">
+          {navLinks.map((link) => (
+            <li className="nav-item" key={link.name}>
+              <a className={`nav-link ${active === link.href ? "active-link" : ""}`} href={link.href}>
+                {link.name}
+              </a>
+            </li>
+          ))}
+          <li className="nav-item">
+            <button onClick={openResume} className="btn nav-link p-0 text-neon">
+              Résumé
+            </button>
+          </li>
+        </ul>
+
+        <div className="d-flex align-items-center gap-2">
+          <button
+            onClick={openPalette}
+            className="btn d-none d-md-inline-flex align-items-center gap-2 rounded-pill px-3 py-1 text-adaptive"
+            style={{ border: "1px solid var(--card-border)", fontSize: ".85rem" }}
+            aria-label="Open command palette"
           >
+            <FaSearch size={12} /> Search <span className="kbd">⌘K</span>
+          </button>
+          <Magnetic>
+            <a href={profile.github} target="_blank" rel="noreferrer" className={`${iconBtn} d-none d-sm-inline-block`} aria-label="GitHub">
+              <FaGithub />
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className={`${iconBtn} d-none d-sm-inline-block`} aria-label="LinkedIn">
+              <FaLinkedin />
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <button onClick={toggleTheme} className={iconBtn} aria-label="Toggle theme">
+              {theme === "dark" ? <FaSun /> : <FaMoon />}
+            </button>
+          </Magnetic>
+          <button className="btn p-0 border-0 fs-3 d-lg-none text-adaptive ms-2" onClick={() => setIsOpen(!isOpen)} aria-label="Menu">
             {isOpen ? <FaTimes /> : <FaBars />}
           </button>
         </div>
-
-        {/* Desktop Menu */}
-        <div className="d-none d-lg-flex justify-content-center w-100">
-          <ul className="navbar-nav gap-4 align-items-center">
-            {navLinks.map((link) => (
-              <li className="nav-item" key={link.name}>
-                <a className="nav-link" href={link.href}>{link.name}</a>
-              </li>
-            ))}
-            <li className="nav-item">
-              <button onClick={openResume} className="btn nav-link p-0 text-neon">Resume</button>
-            </li>
-            <li className="nav-item">
-              {socialLinks}
-            </li>
-          </ul>
-        </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -87,17 +127,26 @@ const Navbar = ({ openResume, theme, toggleTheme }: NavbarProps) => {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
             className="w-100 d-lg-none overflow-hidden"
-            style={{ backgroundColor: "var(--nav-bg)" }}
           >
-            <div className="container py-4 border-top border-secondary">
+            <div className="container py-4">
               <ul className="navbar-nav gap-3 text-center">
                 {navLinks.map((link) => (
                   <li className="nav-item" key={link.name}>
-                    <a className="nav-link fs-4" href={link.href} onClick={closeMenu}>{link.name}</a>
+                    <a className={`nav-link fs-4 ${active === link.href ? "active-link" : ""}`} href={link.href} onClick={() => setIsOpen(false)}>
+                      {link.name}
+                    </a>
                   </li>
                 ))}
-                <li className="nav-item mt-2 pt-2 border-top border-secondary">
-                  {socialLinks}
+                <li className="nav-item">
+                  <button
+                    onClick={() => {
+                      setIsOpen(false);
+                      openResume();
+                    }}
+                    className="btn nav-link fs-4 text-neon w-100"
+                  >
+                    Résumé
+                  </button>
                 </li>
               </ul>
             </div>

@@ -1,0 +1,233 @@
+// ─────────────────────────────────────────────────────────────
+//  Single source of truth for the portfolio's content.
+//  Edit this file to update projects, education, experience, etc.
+// ─────────────────────────────────────────────────────────────
+
+export const profile = {
+  name: "Jawwad Ahnaf",
+  handle: "anxff.xo",
+  roles: ["Data Scientist", "ML Engineer", "Deep Learning Enthusiast", "Full-Stack Developer"],
+  currently: "M.Sc. Data Science @ Loyola College",
+  tagline:
+    "I build intelligent systems end-to-end: from data pipelines and model training to the product people actually use.",
+  about: [
+    "I'm a Data Science postgraduate student at Loyola College (9.14 GPA in my first semester), building on a B.Sc. in Data Science where I graduated as a University Rank Holder (8.96 CGPA).",
+    "My work spans deep learning (fine-tuned transformers for emotion and stress detection), graph neural networks, classical ML, and the full-stack products that put those models in front of people, from Flask and FastAPI backends to React and Next.js frontends.",
+    "Before my master's, I spent three years as a Technical Trainer teaching Python, C, C++ and Java to 300+ students, and worked as a Data Analyst Intern building ETL pipelines and Power BI dashboards.",
+  ],
+  email: "jawwadahnaf04@gmail.com",
+  phone: "+91 8870073991",
+  location: "Tamil Nadu, India",
+  resume: "/Ahnaf.pdf",
+  github: "https://github.com/DjAhnaf17",
+  githubUser: "DjAhnaf17",
+  linkedin: "https://www.linkedin.com/in/jawwad-ahnaf-998727387",
+  whatsapp: "https://wa.me/918870073991",
+};
+
+export type ProjectCategory = "Deep Learning" | "Machine Learning" | "Data Analytics" | "Full-Stack";
+
+export interface Project {
+  title: string;
+  tagline: string;
+  description: string;
+  highlights: string[];
+  tech: string[];
+  category: ProjectCategory;
+  repo?: string;
+  live?: string;
+  featured?: boolean;
+  status?: "Research" | "In Progress" | "Live";
+  year: string;
+}
+
+export const projects: Project[] = [
+  {
+    title: "MindFree",
+    tagline: "AI-powered mental wellness assistant",
+    description:
+      "Detects stress level and emotional state from free text using fine-tuned transformer models, then recommends a personalised coping technique (guided breathing, grounding, calming sounds) that adapts to user feedback.",
+    highlights: [
+      "Fine-tuned DistilBERT & RoBERTa for emotion + stress classification",
+      "Mood tracking, adaptive recommendations and crisis helpline support",
+      "Accompanied by a research paper on methodology and evaluation",
+    ],
+    tech: ["PyTorch", "Hugging Face", "FastAPI", "React", "NLP"],
+    category: "Deep Learning",
+    repo: "https://github.com/DjAhnaf17/MindFree",
+    featured: true,
+    status: "Research",
+    year: "2026",
+  },
+  {
+    title: "Benzenoid Graph Learning",
+    tagline: "Graph neural networks for chemical graphs",
+    description:
+      "A research prototype that generates valid benzenoid (polyhex) molecular graphs and predicts the anti-forcing number with GCN and GraphSAGE, with interactive Streamlit and Flask interfaces for exploring structures.",
+    highlights: [
+      "GCN vs. GraphSAGE model comparison on generated molecular graphs",
+      "REST API for catalog search, analytics, comparison and CSV export",
+      "Interactive 3D Plotly graph visualisation",
+    ],
+    tech: ["PyTorch Geometric", "NetworkX", "Flask", "Streamlit", "Plotly"],
+    category: "Deep Learning",
+    repo: "https://github.com/DjAhnaf17/Graph_Theoritic_for_Chemical_Graph_Learning",
+    featured: true,
+    status: "Research",
+    year: "2026",
+  },
+  {
+    title: "Royal Hajj & Umrah",
+    tagline: "E-commerce & pilgrimage services platform",
+    description:
+      "A production-ready Next.js App Router platform for pilgrimage coordination and e-commerce, with authentication, payments, transactional email and an admin console.",
+    highlights: [
+      "Supabase Auth + PostgreSQL with Row Level Security, Prisma ORM",
+      "Razorpay payments and Resend transactional email",
+      "Motion-driven UI with Tailwind CSS v4",
+    ],
+    tech: ["Next.js", "TypeScript", "Prisma", "Supabase", "Razorpay"],
+    category: "Full-Stack",
+    repo: "https://github.com/DjAhnaf17/royalhajjumrahservices",
+    live: "https://royal-hajj-umrah.vercel.app",
+    status: "Live",
+    year: "2026",
+  },
+  {
+    title: "PlotPlus",
+    tagline: "ML property price predictor",
+    description:
+      "A full-stack web application that predicts property prices in real time from area, rooms, location and other features using trained regression models.",
+    highlights: ["Trained ML pipeline served via Flask", "PostgreSQL-backed prediction history", "Deployed on Render"],
+    tech: ["Python", "Flask", "PostgreSQL", "Scikit-learn"],
+    category: "Machine Learning",
+    repo: "https://github.com/DjAhnaf17/PlotPlus",
+    live: "https://plotplus.onrender.com/",
+    status: "Live",
+    year: "2026",
+  },
+  {
+    title: "Med-Predict",
+    tagline: "ML-powered disease detection",
+    description:
+      "A healthcare decision-support app that predicts multiple diseases from patient health parameters and automatically generates a prescription-style PDF medical report.",
+    highlights: ["SVM, Naïve Bayes and Random Forest classifiers", "Automated PDF report generation", "Interactive Streamlit UI"],
+    tech: ["Python", "Scikit-learn", "Streamlit"],
+    category: "Machine Learning",
+    repo: "https://github.com/DjAhnaf17/Med-Predict",
+    year: "2026",
+  },
+  {
+    title: "MedInsure AI",
+    tagline: "Medical insurance cost predictor",
+    description:
+      "An end-to-end ML web app that predicts medical insurance costs from health and lifestyle data, analyses risk level and tracks prediction history on an analytics dashboard.",
+    highlights: ["Linear regression pipeline", "Risk analysis + analytics dashboard", "PostgreSQL prediction history"],
+    tech: ["Python", "Flask", "PostgreSQL", "Scikit-learn"],
+    category: "Machine Learning",
+    repo: "https://github.com/DjAhnaf17/MedInsure-AI-Medical-Insurance-Cost-Predictor",
+    status: "In Progress",
+    year: "2026",
+  },
+  {
+    title: "Premier League Dashboard",
+    tagline: "Power BI sports analytics",
+    description:
+      "An interactive Power BI dashboard analysing Premier League standings, team and player stats, possession and salaries across a full season of match data.",
+    highlights: ["Modelled 10+ related CSV datasets", "Team vs. player performance drill-downs", "Salary vs. performance analysis"],
+    tech: ["Power BI", "DAX", "Excel", "Data Modelling"],
+    category: "Data Analytics",
+    repo: "https://github.com/DjAhnaf17/PremierLeague-Dashboard",
+    year: "2026",
+  },
+  {
+    title: "SmartPresence",
+    tagline: "Attendance management system",
+    description:
+      "A Flask attendance system with role-based student and faculty modules, real-time attendance tracking and automated WhatsApp alerts to absent students.",
+    highlights: ["Role-based authentication", "Real-time attendance status", "Automated WhatsApp absentee alerts"],
+    tech: ["Python", "Flask", "HTML/CSS", "WhatsApp API"],
+    category: "Full-Stack",
+    repo: "https://github.com/DjAhnaf17/SmartPresence",
+    year: "2026",
+  },
+  {
+    title: "Royal Suppliers",
+    tagline: "Luxury event management website",
+    description:
+      "The official website for Royal Suppliers VNB, a premium event decor and event management business in Vaniyambadi, showcasing its services and catalog with a responsive, fast-loading design.",
+    highlights: ["Responsive multi-section site", "Service catalog", "Deployed on a custom domain"],
+    tech: ["HTML", "CSS", "JavaScript"],
+    category: "Full-Stack",
+    repo: "https://github.com/DjAhnaf17/royalsuppliersvnb",
+    live: "https://royalsuppliersvnb.in/",
+    status: "Live",
+    year: "2026",
+  },
+];
+
+export interface TimelineEntry {
+  title: string;
+  org: string;
+  period: string;
+  description: string;
+  score?: string;
+  logo?: string;
+  current?: boolean;
+}
+
+export const education: TimelineEntry[] = [
+  {
+    title: "M.Sc. Data Science",
+    org: "Loyola College",
+    period: "2026 – Present",
+    description:
+      "Postgraduate study in advanced machine learning, deep learning, statistical modelling and big-data systems, with research in NLP and graph neural networks.",
+    score: "9.14 GPA · Semester 1",
+    current: true,
+    logo: "/images/loyola.png",
+  },
+  {
+    title: "B.Sc. Data Science",
+    org: "Islamiah College (Autonomous)",
+    period: "2022 – 2025",
+    description:
+      "Data architectures, algorithms and machine learning. Graduated with high proficiency as a University Rank Holder.",
+    score: "8.96 CGPA",
+    logo: "/images/Logo.png",
+  },
+  {
+    title: "Higher Secondary",
+    org: "Islamiah Boys Higher Secondary School",
+    period: "2021 – 2022",
+    description: "Foundational education with emphasis on Science and Mathematics.",
+    score: "79%",
+    logo: "/images/logo2.png",
+  },
+];
+
+export const experience: TimelineEntry[] = [
+  {
+    title: "Data Analyst Intern",
+    org: "Intuitive Technosys (I.T Computer Education)",
+    period: "Jul 2025 – Dec 2025",
+    description:
+      "Built ETL pipelines with Pandas/NumPy, reducing manual data-prep time by 30%. Designed interactive Power BI dashboards that replaced weekly Excel reports.",
+    logo: "/images/ITLogo.png",
+  },
+  {
+    title: "Technical Trainer",
+    org: "Intuitive Technosys (I.T Computer Education)",
+    period: "Jul 2022 – Jun 2025",
+    description:
+      "Designed and delivered structured training in Python, C, C++ and Java for 300+ students. Mentored capstone projects with a 90%+ success rate.",
+    logo: "/images/ITLogo.png",
+  },
+];
+
+export const stats = [
+  { value: 9, suffix: "+", label: "Projects shipped" },
+  { value: 9.14, decimals: 2, label: "M.Sc. GPA (Sem 1)" },
+  { value: 3, suffix: "+", label: "Years teaching" },
+  { value: 300, suffix: "+", label: "Students mentored" },
+];

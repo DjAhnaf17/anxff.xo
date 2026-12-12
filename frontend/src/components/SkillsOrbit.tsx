@@ -1,28 +1,31 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { 
-  SiPython, SiCplusplus, SiJavascript, SiScikitlearn, SiPandas, 
-  SiFlask, SiStreamlit, SiReact, 
-  SiGit, SiDocker, SiLinux, SiPostgresql
+import {
+  SiPython, SiPytorch, SiHuggingface, SiScikitlearn, SiPandas, SiNumpy,
+  SiFlask, SiFastapi, SiStreamlit, SiReact, SiNextdotjs, SiTypescript,
+  SiGit, SiDocker, SiPostgresql, SiJupyter, SiTensorflow
 } from "react-icons/si";
-import { FaJava, FaAws, FaChartBar } from "react-icons/fa";
+import { FaChartBar } from "react-icons/fa";
 
 const skills = [
   { name: "Python", icon: <SiPython size={40} />, color: "#3776AB" },
-  { name: "SQL", icon: <SiPostgresql size={40} />, color: "#336791" },
-  { name: "C++", icon: <SiCplusplus size={40} />, color: "#00599C" },
-  { name: "Java", icon: <FaJava size={40} />, color: "#007396" },
-  { name: "JavaScript", icon: <SiJavascript size={40} />, color: "#F7DF1E" },
-  { name: "React", icon: <SiReact size={40} />, color: "#61DAFB" },
+  { name: "PyTorch", icon: <SiPytorch size={40} />, color: "#EE4C2C" },
+  { name: "Hugging Face", icon: <SiHuggingface size={40} />, color: "#FFD21E" },
+  { name: "TensorFlow", icon: <SiTensorflow size={40} />, color: "#FF6F00" },
   { name: "Scikit-Learn", icon: <SiScikitlearn size={40} />, color: "#F7931E" },
-  { name: "Pandas", icon: <SiPandas size={40} />, color: "#150458" },
+  { name: "Pandas", icon: <SiPandas size={40} />, color: "#7f6df2" },
+  { name: "NumPy", icon: <SiNumpy size={40} />, color: "#4DABCF" },
+  { name: "Jupyter", icon: <SiJupyter size={40} />, color: "#F37626" },
+  { name: "SQL", icon: <SiPostgresql size={40} />, color: "#336791" },
+  { name: "Power BI", icon: <FaChartBar size={40} />, color: "#F2C811" },
+  { name: "FastAPI", icon: <SiFastapi size={40} />, color: "#009688" },
   { name: "Flask", icon: <SiFlask size={40} />, color: "var(--text-white)" },
   { name: "Streamlit", icon: <SiStreamlit size={40} />, color: "#FF4B4B" },
-  { name: "Power BI", icon: <FaChartBar size={40} />, color: "#F2C811" },
-  { name: "AWS", icon: <FaAws size={40} />, color: "#FF9900" },
+  { name: "React", icon: <SiReact size={40} />, color: "#61DAFB" },
+  { name: "Next.js", icon: <SiNextdotjs size={40} />, color: "var(--text-white)" },
+  { name: "TypeScript", icon: <SiTypescript size={40} />, color: "#3178C6" },
   { name: "Git", icon: <SiGit size={40} />, color: "#F05032" },
   { name: "Docker", icon: <SiDocker size={40} />, color: "#2496ED" },
-  { name: "Linux", icon: <SiLinux size={40} />, color: "#FCC624" },
 ];
 
 export default function SkillsOrbit() {

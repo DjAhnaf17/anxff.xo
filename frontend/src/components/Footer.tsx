@@ -7,7 +7,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="position-relative overflow-hidden pt-5 pb-3 border-top border-secondary border-opacity-25" style={{ backgroundColor: "#02050f" }}>
+    <footer className="position-relative overflow-hidden pt-5 pb-3 border-top border-secondary border-opacity-25" style={{ backgroundColor: "var(--primary-bg)" }}>
       {/* Background Glow */}
       <div 
         className="position-absolute" 
@@ -26,7 +26,7 @@ const Footer = () => {
             <h2 className="fw-bold mb-1 text-white" style={{ fontFamily: "Outfit", letterSpacing: "1px" }}>
               anxff.<span className="text-neon">xo</span>
             </h2>
-            <p className="text-muted mb-0 opacity-75">Architecting Intelligent Web Solutions.</p>
+            <p className="text-muted mb-0 opacity-75">Data Science · Machine Learning · Full-Stack</p>
           </div>
           
           {/* Back to Top */}
@@ -67,7 +67,7 @@ const Footer = () => {
         <div className="row mt-4 pt-4 border-top border-secondary border-opacity-25">
           <div className="col-12 d-flex flex-column flex-md-row justify-content-between align-items-center">
             <p className="text-muted small mb-2 mb-md-0 fw-light">
-              &copy; {new Date().getFullYear()} anxff.xo. All rights reserved.
+              &copy; {new Date().getFullYear()} Jawwad Ahnaf · anxff.xo
             </p>
             <p className="text-muted small mb-0 d-flex align-items-center gap-1 fw-light">
               Crafted with <FaHeart className="text-neon mx-1" size={12} /> in React & Framer Motion

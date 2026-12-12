@@ -1,158 +1,157 @@
-import { useCallback } from "react";
-import Particles from "react-tsparticles";
-import { loadFull } from "tsparticles";
-import { motion, useMotionValue, useTransform } from "framer-motion";
-import { FaChevronRight } from "react-icons/fa";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { animate, motion, useInView } from "framer-motion";
+import { FaChevronRight, FaGithub, FaFileAlt } from "react-icons/fa";
 import Magnetic from "./Magnetic";
-import Hero3DModel from "./Hero3DModel";
+import { profile, stats } from "../data/portfolio";
+
+const Hero3DModel = lazy(() => import("./Hero3DModel"));
 
 interface HeroProps {
   openResume: () => void;
 }
 
-const HeroSection = ({ openResume }: HeroProps) => {
-  const particlesInit = useCallback(async (engine: any) => {
-    await loadFull(engine);
-  }, []);
+function Typewriter({ words }: { words: string[] }) {
+  const [i, setI] = useState(0);
+  const [text, setText] = useState("");
+  const [deleting, setDeleting] = useState(false);
 
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+  useEffect(() => {
+    const word = words[i % words.length];
+    const done = !deleting && text === word;
+    const cleared = deleting && text === "";
+    const delay = done ? 1600 : cleared ? 300 : deleting ? 40 : 80;
 
-  const rotateX = useTransform(y, [-100, 100], [10, -10]);
-  const rotateY = useTransform(x, [-100, 100], [-10, 10]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    x.set(e.clientX - centerX);
-    y.set(e.clientY - centerY);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.4
-      }
-    }
-  };
-  
-  const wordAnim = {
-    hidden: { y: 50, opacity: 0, rotateX: -30 },
-    show: { y: 0, opacity: 1, rotateX: 0, transition: { type: "spring" as const, stiffness: 200, damping: 20 } }
-  };
+    const t = setTimeout(() => {
+      if (done) setDeleting(true);
+      else if (cleared) {
+        setDeleting(false);
+        setI((n) => n + 1);
+      } else setText(deleting ? word.slice(0, text.length - 1) : word.slice(0, text.length + 1));
+    }, delay);
+    return () => clearTimeout(t);
+  }, [text, deleting, i, words]);
 
   return (
-    <section 
-      id="home" 
-      className="position-relative vh-100 d-flex align-items-center justify-content-center overflow-hidden"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ perspective: 1000 }}
-    >
-      <Particles
-        id="tsparticles"
-        init={particlesInit}
-        options={{
-          fullScreen: { enable: false },
-          background: { color: { value: "transparent" } },
-          fpsLimit: 60,
-          interactivity: {
-            events: {
-              onHover: { enable: true, mode: "repulse" },
-              resize: true,
-            },
-            modes: { repulse: { distance: 100, duration: 0.4 } },
-          },
-          particles: {
-            color: { value: ["#39FF14", "#00FFFF", "#8A2BE2", "#FFFFFF"] },
-            links: { enable: false },
-            move: {
-              enable: true,
-              speed: 1.5,
-              direction: "none",
-              random: true,
-              straight: false,
-              outModes: { default: "bounce" },
-            },
-            number: { density: { enable: true, area: 800 }, value: 120 },
-            opacity: { value: 0.8, random: true },
-            shape: { type: "circle" },
-            size: { value: { min: 2, max: 7 }, random: true },
-          },
-          detectRetina: true,
-        }}
-        className="position-absolute top-0 start-0 w-100 h-100"
-        style={{ zIndex: 0 }}
-      />
-      
-      <div className="container position-relative text-center" style={{ zIndex: 1, marginTop: "80px" }}>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 30 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        >
-          <div style={{ transform: "translateZ(50px)" }}>
-            <p className="text-neon fw-bold text-uppercase mb-3" style={{ letterSpacing: "3px" }}>The Solution You Need</p>
-            
-            <motion.div 
-              variants={staggerContainer}
-              initial="hidden"
-              animate="show"
-              className="hero-title fw-bold mb-4" 
-              style={{ lineHeight: 1.1, textShadow: "0px 10px 30px rgba(0,0,0,0.5)", perspective: 800 }}
-            >
-              <div className="d-inline-flex flex-wrap justify-content-center gap-3">
-                <motion.span variants={wordAnim} style={{ transformOrigin: "bottom center", display: "inline-block" }}>Building</motion.span>
-              </div>
-              <br />
-              <div className="d-inline-flex flex-wrap justify-content-center gap-3 mt-2">
-                <motion.span variants={wordAnim} className="text-neon" style={{ textShadow: "0 0 20px rgba(57,255,20,0.4)", transformOrigin: "bottom center", display: "inline-block" }}>Intelligent</motion.span> 
-                <motion.span variants={wordAnim} style={{ transformOrigin: "bottom center", display: "inline-block" }}>Systems</motion.span>
-              </div>
+    <span className="text-gradient">
+      {text}
+      <span className="text-neon" style={{ WebkitTextFillColor: "var(--accent-neon)", animation: "blink 1s step-end infinite" }}>
+        |
+      </span>
+    </span>
+  );
+}
+
+function Counter({ value, decimals = 0, suffix = "" }: { value: number; decimals?: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+
+  useEffect(() => {
+    if (!inView || !ref.current) return;
+    const controls = animate(0, value, {
+      duration: 1.6,
+      ease: "easeOut",
+      onUpdate: (v) => {
+        if (ref.current) ref.current.textContent = v.toFixed(decimals) + suffix;
+      },
+    });
+    return () => controls.stop();
+  }, [inView, value, decimals, suffix]);
+
+  return <span ref={ref}>0{suffix}</span>;
+}
+
+const HeroSection = ({ openResume }: HeroProps) => {
+  const fadeUp = (delay: number) => ({
+    initial: { opacity: 0, y: 30 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay, ease: "easeOut" as const },
+  });
+
+  return (
+    <section id="home" className="position-relative min-vh-100 d-flex align-items-center overflow-hidden">
+      {/* Aurora glows */}
+      <div className="position-absolute" style={{ top: "-10%", left: "-10%", width: 600, height: 600, background: "radial-gradient(circle, rgba(57,255,20,.18), transparent 65%)", filter: "blur(60px)", zIndex: 0 }} />
+      <div className="position-absolute" style={{ bottom: "-20%", right: "-10%", width: 700, height: 700, background: "radial-gradient(circle, rgba(0,243,255,.14), transparent 65%)", filter: "blur(70px)", zIndex: 0 }} />
+
+      <div className="container position-relative" style={{ zIndex: 1, paddingTop: "120px", paddingBottom: "60px" }}>
+        <div className="row align-items-center g-5">
+          <div className="col-lg-7 text-center text-lg-start">
+            <motion.div {...fadeUp(0.1)} className="mb-4">
+              <span className="status-pill">
+                <span className="pulse-dot" />
+                Currently: <strong className="text-neon">{profile.currently}</strong>
+              </span>
             </motion.div>
 
-            <p className="fs-5 text-gray mb-5 mx-auto" style={{ maxWidth: "700px" }}>
-              I am Ahnaf, a Full-Stack Data Analyst & ML Developer translating complex data into actionable digital experiences. Architecting pipelines, building production models, and crafting premium UI/UX.
-            </p>
-            
-            <div className="row align-items-center mb-5">
-              <div className="col-lg-6 mx-auto">
-                <Hero3DModel />
-              </div>
-            </div>
+            <motion.p {...fadeUp(0.2)} className="mono mb-2" style={{ color: "var(--muted)" }}>
+              Hi, I'm
+            </motion.p>
+            <motion.h1 {...fadeUp(0.3)} className="hero-title fw-bold mb-3" style={{ lineHeight: 1.05 }}>
+              {profile.name}
+            </motion.h1>
+            <motion.div {...fadeUp(0.4)} className="fw-bold mb-4" style={{ fontFamily: "Outfit", fontSize: "clamp(1.5rem, 2.5vw + .5rem, 2.6rem)", minHeight: "1.3em" }}>
+              <Typewriter words={profile.roles} />
+            </motion.div>
+            <motion.p {...fadeUp(0.5)} className="fs-5 mb-5 mx-auto mx-lg-0" style={{ maxWidth: 600, color: "var(--muted)" }}>
+              {profile.tagline}
+            </motion.p>
 
-            <div className="d-flex flex-wrap justify-content-center gap-3 align-items-center">
+            <motion.div {...fadeUp(0.6)} className="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mb-5">
               <Magnetic>
-                <a href="#contact" className="text-decoration-none d-inline-block">
-                  <button className="btn-pill-white" style={{ position: "relative", zIndex: 10 }}>
-                    Get In Touch <FaChevronRight className="ms-2" />
-                  </button>
+                <a href="#projects" className="btn-pill-white text-decoration-none">
+                  View Projects <FaChevronRight />
                 </a>
               </Magnetic>
               <Magnetic>
-                <a href="#projects" className="text-decoration-none d-inline-block">
-                  <button className="btn-pill-white" style={{ position: "relative", zIndex: 10 }}>
-                    View Projects
-                  </button>
-                </a>
-              </Magnetic>
-              <Magnetic>
-                <button onClick={openResume} className="btn-pill-white border-0" style={{ position: "relative", zIndex: 10 }}>
-                  View Resume
+                <button onClick={openResume} className="btn btn-outline-light rounded-pill px-4 py-3 fw-bold d-inline-flex align-items-center gap-2">
+                  <FaFileAlt /> Résumé
                 </button>
               </Magnetic>
-            </div>
+              <Magnetic>
+                <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-outline-light rounded-pill px-4 py-3 fw-bold d-inline-flex align-items-center gap-2">
+                  <FaGithub /> GitHub
+                </a>
+              </Magnetic>
+            </motion.div>
+
+            <motion.div {...fadeUp(0.7)} className="row g-3" style={{ maxWidth: 640 }}>
+              {stats.map((s) => (
+                <div key={s.label} className="col-6 col-md-3">
+                  <div className="stat-card text-center text-lg-start">
+                    <div className="stat-value text-gradient">
+                      <Counter value={s.value} decimals={s.decimals} suffix={s.suffix} />
+                    </div>
+                    <div className="small mt-2" style={{ color: "var(--muted)" }}>
+                      {s.label}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
           </div>
+
+          <motion.div
+            className="col-lg-5 d-none d-lg-block"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
+          >
+            <Suspense fallback={<div style={{ height: 460 }} />}>
+              <Hero3DModel />
+            </Suspense>
+          </motion.div>
+        </div>
+
+        <motion.div
+          className="text-center mt-5 d-none d-md-block"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5 }}
+          style={{ color: "var(--muted)" }}
+        >
+          <span className="small">
+            Press <span className="kbd">⌘</span> <span className="kbd">K</span> to navigate
+          </span>
         </motion.div>
       </div>
     </section>

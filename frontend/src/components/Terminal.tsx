@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { profile, projects, education } from "../data/portfolio";
 
 interface HistoryItem {
   prompt: string;
@@ -10,7 +11,7 @@ const Terminal = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<HistoryItem[]>([
-    { prompt: "", output: "Welcome to anxff_OS v2.0. Type 'help' to see available commands." }
+    { prompt: "", output: "Welcome to anxff_OS v3.0. Type 'help' to see available commands." }
   ]);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -33,13 +34,39 @@ const Terminal = () => {
 
     switch (cmd) {
       case "help":
-        output = "Available commands: whoami, skills, clear, sudo rm -rf /";
+        output = "Available commands: whoami, education, projects, skills, contact, github, clear";
         break;
       case "whoami":
-        output = "anxff.xo - Full-Stack Data Analyst & ML Developer blending logic and aesthetics.";
+        output = `${profile.name}, ${profile.roles.slice(0, 2).join(" & ")}. ${profile.currently}.`;
+        break;
+      case "education":
+        output = (
+          <div>
+            {education.map((e) => (
+              <div key={e.title}>• {e.title}, {e.org} ({e.period}){e.score ? ` · ${e.score}` : ""}</div>
+            ))}
+          </div>
+        );
+        break;
+      case "projects":
+      case "ls projects":
+        output = (
+          <div>
+            {projects.map((p) => (
+              <div key={p.title}>• <a href={p.repo} target="_blank" rel="noreferrer" style={{ color: "#39FF14" }}>{p.title}</a>: {p.tagline}</div>
+            ))}
+          </div>
+        );
         break;
       case "skills":
-        output = "Python, SQL, C++, React, Flask, Framer Motion, Machine Learning pipelines, Power BI.";
+        output = "Python, PyTorch, Hugging Face, Scikit-learn, Pandas, SQL, Power BI, FastAPI, Flask, React, Next.js, TypeScript.";
+        break;
+      case "contact":
+        output = `${profile.email} · ${profile.phone}`;
+        break;
+      case "github":
+        window.open(profile.github, "_blank", "noopener,noreferrer");
+        output = `Opening ${profile.github} ...`;
         break;
       case "sudo rm -rf /":
         output = <span className="text-danger">Permission denied: Nice try, hacker! :P</span>;
