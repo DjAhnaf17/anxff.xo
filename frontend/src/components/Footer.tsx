@@ -1,4 +1,4 @@
-import { FaLinkedin, FaGithub, FaWhatsapp, FaArrowUp, FaHeart } from "react-icons/fa";
+import { FaLinkedin, FaGithub, FaWhatsapp, FaArrowUp } from "react-icons/fa";
 import Magnetic from "./Magnetic";
 
 const Footer = () => {
@@ -65,12 +65,9 @@ const Footer = () => {
         
         {/* Bottom Banner */}
         <div className="row mt-4 pt-4 border-top border-secondary border-opacity-25">
-          <div className="col-12 d-flex flex-column flex-md-row justify-content-between align-items-center">
-            <p className="text-muted small mb-2 mb-md-0 fw-light">
+          <div className="col-12 d-flex justify-content-center">
+            <p className="text-muted small mb-0 fw-light">
               &copy; {new Date().getFullYear()} Jawwad Ahnaf · anxff.xo
-            </p>
-            <p className="text-muted small mb-0 d-flex align-items-center gap-1 fw-light">
-              Crafted with <FaHeart className="text-neon mx-1" size={12} /> in React & Framer Motion
             </p>
           </div>
         </div>
