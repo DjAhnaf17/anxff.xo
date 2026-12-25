@@ -12,7 +12,7 @@ export const profile = {
     "I build intelligent systems end-to-end: from data pipelines and model training to the product people actually use.",
   about: [
     "I'm a Data Science postgraduate student at Loyola College (9.14 GPA in my first semester), building on a B.Sc. in Data Science where I graduated as a University Rank Holder (8.96 CGPA).",
-    "My work spans deep learning (fine-tuned transformers for emotion and stress detection), graph neural networks, classical ML, and the full-stack products that put those models in front of people, from Flask and FastAPI backends to React and Next.js frontends.",
+    "My work spans deep learning (fine-tuned transformers for emotion and stress detection), RAG and agentic AI workflows, graph neural networks, classical ML, and the full-stack products that put those models in front of people, from Flask and FastAPI backends to React and Next.js frontends.",
     "Before my master's, I spent three years as a Technical Trainer teaching Python, C, C++ and Java to 300+ students, and worked as a Data Analyst Intern building ETL pipelines and Power BI dashboards.",
   ],
   email: "jawwadahnaf04@gmail.com",
@@ -60,20 +60,38 @@ export const projects: Project[] = [
     year: "2026",
   },
   {
-    title: "Benzenoid Graph Learning",
-    tagline: "Graph neural networks for chemical graphs",
+    title: "ChennaiPulse",
+    tagline: "Geospatial ride demand forecasting platform",
     description:
-      "A research prototype that generates valid benzenoid (polyhex) molecular graphs and predicts the anti-forcing number with GCN and GraphSAGE, with interactive Streamlit and Flask interfaces for exploring structures.",
+      "A big-data ride demand forecasting platform for Chennai combining Uber H3 hexagonal spatial indexing, tree regression, a FastAPI backend, Supabase, and interactive 3D MapLibre visualizations.",
     highlights: [
-      "GCN vs. GraphSAGE model comparison on generated molecular graphs",
-      "REST API for catalog search, analytics, comparison and CSV export",
-      "Interactive 3D Plotly graph visualisation",
+      "H3 hexagonal zoning with synthetic trip scenarios & monsoon toggles",
+      "Tree-based demand regression served via FastAPI + Supabase",
+      "Interactive 3D map UI built with React, TypeScript, MapLibre GL & Three.js",
     ],
-    tech: ["PyTorch Geometric", "NetworkX", "Flask", "Streamlit", "Plotly"],
-    category: "Deep Learning",
-    repo: "https://github.com/DjAhnaf17/Graph_Theoritic_for_Chemical_Graph_Learning",
+    tech: ["React", "TypeScript", "FastAPI", "H3", "MapLibre GL", "Supabase"],
+    category: "Machine Learning",
+    repo: "https://github.com/DjAhnaf17/ChennaiPulse",
+    live: "https://chennaipulse.vercel.app",
+    status: "Live",
+    year: "2026",
+  },
+  {
+    title: "Med-Predict",
+    tagline: "Full-stack AI symptom triage & clinical workflow app",
+    description:
+      "A research healthcare platform combining XGBoost symptom classification, hybrid BM25/ChromaDB evidence retrieval, a LangGraph conversational triage flow, and doctor–patient report sharing and appointments.",
+    highlights: [
+      "XGBoost classifier paired with hybrid BM25 + ChromaDB RAG (reciprocal rank fusion)",
+      "LangGraph streaming AI chat for symptom clarification and cited evidence (optional MedGemma)",
+      "Next.js App Router, Prisma & SQLite for OTP auth, saved reports and appointments",
+    ],
+    tech: ["Next.js", "TypeScript", "FastAPI", "XGBoost", "LangGraph", "ChromaDB"],
+    category: "Machine Learning",
+    repo: "https://github.com/DjAhnaf17/Med-Predict",
+    live: "https://med-predict-psi.vercel.app",
     featured: true,
-    status: "Research",
+    status: "Live",
     year: "2026",
   },
   {
@@ -94,6 +112,39 @@ export const projects: Project[] = [
     year: "2026",
   },
   {
+    title: "Benzenoid Graph Learning",
+    tagline: "Graph neural networks for chemical graphs",
+    description:
+      "A research prototype that generates valid benzenoid (polyhex) molecular graphs and predicts the anti-forcing number with GCN and GraphSAGE, with interactive Streamlit and Flask interfaces for exploring structures.",
+    highlights: [
+      "GCN vs. GraphSAGE model comparison on generated molecular graphs",
+      "REST API for catalog search, analytics, comparison and CSV export",
+      "Interactive 3D Plotly graph visualisation",
+    ],
+    tech: ["PyTorch Geometric", "NetworkX", "Flask", "Streamlit", "Plotly"],
+    category: "Deep Learning",
+    repo: "https://github.com/DjAhnaf17/Graph_Theoritic_for_Chemical_Graph_Learning",
+    featured: true,
+    status: "Research",
+    year: "2026",
+  },
+  {
+    title: "Smart-Presence",
+    tagline: "Attendance management with face recognition",
+    description:
+      "A college attendance management system with manual and live face-recognition workflows for students, staff, and administrators—storing only biometric embeddings with opt-in consent. Evolved from an earlier Flask prototype.",
+    highlights: [
+      "Role-based portals for students, staff and admins with RBAC",
+      "Browser-side face detection + server-side embedding matching (pgvector)",
+      "Timetables, syllabus tracking, assignments and attendance reports",
+    ],
+    tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "pgvector"],
+    category: "Full-Stack",
+    repo: "https://github.com/DjAhnaf17/Smart-Presence",
+    status: "In Progress",
+    year: "2026",
+  },
+  {
     title: "PlotPlus",
     tagline: "ML property price predictor",
     description:
@@ -107,14 +158,20 @@ export const projects: Project[] = [
     year: "2026",
   },
   {
-    title: "Med-Predict",
-    tagline: "ML-powered disease detection",
+    title: "3D Solar System",
+    tagline: "Interactive 3D space exploration & rocket flight",
     description:
-      "A healthcare decision-support app that predicts multiple diseases from patient health parameters and automatically generates a prescription-style PDF medical report.",
-    highlights: ["SVM, Naïve Bayes and Random Forest classifiers", "Automated PDF report generation", "Interactive Streamlit UI"],
-    tech: ["Python", "Scikit-learn", "Streamlit"],
-    category: "Machine Learning",
-    repo: "https://github.com/DjAhnaf17/Med-Predict",
+      "An interactive Three.js model of the Solar System with all eight planets, procedurally generated textures, rings, asteroid belt, Halley's Comet, and a flyable rocket mode with autopilot and parking orbits.",
+    highlights: [
+      "Procedural textures generated at startup with zero external image assets",
+      "Rocket flight mode with cockpit/chase cameras, autopilot & discovery log",
+      "Responsive desktop/touch UI auto-deployed to GitHub Pages",
+    ],
+    tech: ["Three.js", "JavaScript", "Vite", "WebGL"],
+    category: "Full-Stack",
+    repo: "https://github.com/DjAhnaf17/3D-Solar-System",
+    live: "https://djahnaf17.github.io/3D-Solar-System/",
+    status: "Live",
     year: "2026",
   },
   {
@@ -138,17 +195,6 @@ export const projects: Project[] = [
     tech: ["Power BI", "DAX", "Excel", "Data Modelling"],
     category: "Data Analytics",
     repo: "https://github.com/DjAhnaf17/PremierLeague-Dashboard",
-    year: "2026",
-  },
-  {
-    title: "SmartPresence",
-    tagline: "Attendance management system",
-    description:
-      "A Flask attendance system with role-based student and faculty modules, real-time attendance tracking and automated WhatsApp alerts to absent students.",
-    highlights: ["Role-based authentication", "Real-time attendance status", "Automated WhatsApp absentee alerts"],
-    tech: ["Python", "Flask", "HTML/CSS", "WhatsApp API"],
-    category: "Full-Stack",
-    repo: "https://github.com/DjAhnaf17/SmartPresence",
     year: "2026",
   },
   {
@@ -226,7 +272,7 @@ export const experience: TimelineEntry[] = [
 ];
 
 export const stats = [
-  { value: 9, suffix: "+", label: "Projects shipped" },
+  { value: 11, suffix: "+", label: "Projects shipped" },
   { value: 9.14, decimals: 2, label: "M.Sc. GPA (Sem 1)" },
   { value: 3, suffix: "+", label: "Years teaching" },
   { value: 300, suffix: "+", label: "Students mentored" },

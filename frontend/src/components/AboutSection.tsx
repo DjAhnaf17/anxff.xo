@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { FaGraduationCap, FaMapMarkerAlt, FaChartBar } from "react-icons/fa";
+import { FaGraduationCap, FaMapMarkerAlt, FaChartBar, FaDatabase, FaBrain } from "react-icons/fa";
 import {
   SiPython, SiPytorch, SiHuggingface, SiScikitlearn, SiPandas, SiNumpy, SiJupyter,
   SiTensorflow, SiPostgresql, SiMysql, SiFlask, SiFastapi, SiStreamlit, SiReact,
   SiNextdotjs, SiTypescript, SiGit, SiDocker, SiLinux, SiPlotly, SiSupabase,
+  SiLangchain, SiPrisma, SiSqlite, SiThreedotjs, SiVite, SiMaplibre, SiVercel,
 } from "react-icons/si";
 import { profile } from "../data/portfolio";
 import SectionHeader from "./SectionHeader";
@@ -17,6 +18,8 @@ const skillGroups = [
       { name: "Hugging Face", icon: <SiHuggingface color="#FFD21E" /> },
       { name: "TensorFlow", icon: <SiTensorflow color="#FF6F00" /> },
       { name: "PyTorch Geometric", icon: <SiPytorch color="#EE4C2C" /> },
+      { name: "LangGraph", icon: <SiLangchain color="#39FF14" /> },
+      { name: "RAG / ChromaDB", icon: <FaDatabase color="#00f3ff" /> },
       { name: "NLP / Transformers", icon: <SiHuggingface color="#FFD21E" /> },
     ],
   },
@@ -25,6 +28,7 @@ const skillGroups = [
     items: [
       { name: "Python", icon: <SiPython color="#3776AB" /> },
       { name: "Scikit-learn", icon: <SiScikitlearn color="#F7931E" /> },
+      { name: "XGBoost", icon: <FaBrain color="#38bdf8" /> },
       { name: "Pandas", icon: <SiPandas color="#7f6df2" /> },
       { name: "NumPy", icon: <SiNumpy color="#4DABCF" /> },
       { name: "Jupyter", icon: <SiJupyter color="#F37626" /> },
@@ -38,7 +42,9 @@ const skillGroups = [
       { name: "FastAPI", icon: <SiFastapi color="#009688" /> },
       { name: "Flask", icon: <SiFlask /> },
       { name: "Streamlit", icon: <SiStreamlit color="#FF4B4B" /> },
+      { name: "Prisma", icon: <SiPrisma /> },
       { name: "PostgreSQL", icon: <SiPostgresql color="#336791" /> },
+      { name: "SQLite", icon: <SiSqlite color="#60a5fa" /> },
       { name: "MySQL", icon: <SiMysql color="#4479A1" /> },
       { name: "Supabase", icon: <SiSupabase color="#3ECF8E" /> },
     ],
@@ -49,8 +55,12 @@ const skillGroups = [
       { name: "React", icon: <SiReact color="#61DAFB" /> },
       { name: "Next.js", icon: <SiNextdotjs /> },
       { name: "TypeScript", icon: <SiTypescript color="#3178C6" /> },
+      { name: "Vite", icon: <SiVite color="#646CFF" /> },
+      { name: "Three.js", icon: <SiThreedotjs /> },
+      { name: "MapLibre GL", icon: <SiMaplibre color="#396CB2" /> },
       { name: "Git", icon: <SiGit color="#F05032" /> },
       { name: "Docker", icon: <SiDocker color="#2496ED" /> },
+      { name: "Vercel", icon: <SiVercel /> },
       { name: "Linux", icon: <SiLinux color="#FCC624" /> },
     ],
   },

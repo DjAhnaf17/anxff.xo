@@ -53,13 +53,19 @@ const Terminal = () => {
         output = (
           <div>
             {projects.map((p) => (
-              <div key={p.title}>• <a href={p.repo} target="_blank" rel="noreferrer" style={{ color: "#39FF14" }}>{p.title}</a>: {p.tagline}</div>
+              <div key={p.title}>
+                • <a href={p.repo} target="_blank" rel="noreferrer" style={{ color: "#39FF14" }}>{p.title}</a>
+                {p.live && (
+                  <> (<a href={p.live} target="_blank" rel="noreferrer" style={{ color: "#00f3ff" }}>live</a>)</>
+                )}
+                : {p.tagline}
+              </div>
             ))}
           </div>
         );
         break;
       case "skills":
-        output = "Python, PyTorch, Hugging Face, Scikit-learn, Pandas, SQL, Power BI, FastAPI, Flask, React, Next.js, TypeScript.";
+        output = "Python, PyTorch, Hugging Face, XGBoost, LangGraph, ChromaDB, RAG, Scikit-learn, Pandas, SQL, Power BI, FastAPI, Flask, Prisma, PostgreSQL (pgvector), Supabase, React, Next.js, TypeScript, Three.js, MapLibre GL.";
         break;
       case "contact":
         output = `${profile.email} · ${profile.phone}`;
