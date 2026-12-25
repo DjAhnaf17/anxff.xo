@@ -72,7 +72,7 @@ const AboutSection = () => {
       <div className="container py-5">
         <div className="row g-5 align-items-center">
           <div className="col-lg-7">
-            <SectionHeader eyebrow="01 · About" title="Data scientist who" highlight="ships." align="start" />
+            <SectionHeader eyebrow="01 · About" title="Applied AI engineer who" highlight="ships." align="start" />
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

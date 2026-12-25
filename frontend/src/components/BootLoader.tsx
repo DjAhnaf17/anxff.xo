@@ -181,7 +181,7 @@ export default function BootLoader({ onComplete }: BootLoaderProps) {
           animate={{ opacity: 0.85 }}
           transition={{ delay: 1.1, duration: 0.4 }}
         >
-          Data Scientist · ML Engineer
+          Applied AI Engineer · ML Engineer
         </motion.div>
 
         {/* Progress line */}

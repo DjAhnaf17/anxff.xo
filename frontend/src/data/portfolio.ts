@@ -6,7 +6,7 @@
 export const profile = {
   name: "Jawwad Ahnaf",
   handle: "anxff.xo",
-  roles: ["Data Scientist", "ML Engineer", "Deep Learning Enthusiast", "Full-Stack Developer"],
+  roles: ["Applied AI Engineer", "ML Engineer", "Full-Stack Builder", "Deep Learning Enthusiast"],
   currently: "M.Sc. Data Science @ Loyola College",
   tagline:
     "I build intelligent systems end-to-end: from data pipelines and model training to the product people actually use.",
