@@ -13,7 +13,7 @@ export const profile = {
   about: [
     "I'm a Data Science postgraduate student at Loyola College (9.14 GPA in my first semester), building on a B.Sc. in Data Science where I graduated as a University Rank Holder (8.96 CGPA).",
     "My work spans deep learning (fine-tuned transformers for emotion and stress detection), multimodal RAG and agentic AI workflows, graph neural networks, explainable ML, and the full-stack products that put those models in front of people, from FastAPI and Flask backends to React and Next.js frontends.",
-    "Before my master's, I spent three years as a Technical Trainer teaching Python, C, C++ and Java to 300+ students, and worked as a Data Analyst Intern building ETL pipelines and Power BI dashboards.",
+    "Before my master's, I spent two years as an Instructor Trainee teaching Python, C, C++ and Java to 300+ students, and worked as a Data Analyst Intern building EDA workflows and Power BI dashboards.",
   ],
   email: "jawwadahnaf04@gmail.com",
   phone: "+91 8870073991",
@@ -291,17 +291,17 @@ export const experience: TimelineEntry[] = [
   {
     title: "Data Analyst Intern",
     org: "Intuitive Technosys (I.T Computer Education)",
-    period: "Jul 2025 – Dec 2025",
+    period: "Jul 2024 – Dec 2025",
     description:
-      "Built ETL pipelines with Pandas/NumPy, reducing manual data-prep time by 30%. Designed interactive Power BI dashboards that replaced weekly Excel reports.",
+      "Performed EDA with Pandas, NumPy, Matplotlib and Seaborn, and designed interactive Power BI and Excel dashboards to track key metrics for stakeholders.",
     logo: "/images/ITLogo.png",
   },
   {
-    title: "Technical Trainer",
+    title: "Instructor Trainee",
     org: "Intuitive Technosys (I.T Computer Education)",
-    period: "Jul 2022 – Jun 2025",
+    period: "Jul 2022 – Jun 2024",
     description:
-      "Designed and delivered structured training in Python, C, C++ and Java for 300+ students. Mentored capstone projects with a 90%+ success rate.",
+      "Designed and delivered structured hands-on training in Python, C, C++ and Java for 300+ students and working professionals. Mentored mini-projects and debugging sessions.",
     logo: "/images/ITLogo.png",
   },
 ];
@@ -309,6 +309,6 @@ export const experience: TimelineEntry[] = [
 export const stats = [
   { value: 13, suffix: "+", label: "Projects built" },
   { value: 9.14, decimals: 2, label: "M.Sc. GPA (Sem 1)" },
-  { value: 3, suffix: "+", label: "Years teaching" },
+  { value: 2, suffix: "+", label: "Years teaching" },
   { value: 300, suffix: "+", label: "Students mentored" },
 ];
