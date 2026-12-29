@@ -35,10 +35,11 @@ const ChatWidget = () => {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="btn rounded-circle shadow-lg d-flex align-items-center justify-content-center"
-        style={{ width: '60px', height: '60px', backgroundColor: 'var(--accent-neon)', color: '#050505', border: 'none' }}
+        className="btn rounded-circle shadow-lg d-flex align-items-center justify-content-center fab-btn"
+        style={{ backgroundColor: 'var(--accent-neon)', color: '#050505', border: 'none' }}
+        aria-label={isOpen ? 'Close quick chat' : 'Open quick chat'}
       >
-        {isOpen ? <FaTimes size={24} /> : <FaCommentDots size={24} />}
+        {isOpen ? <FaTimes size={22} /> : <FaCommentDots size={22} />}
       </motion.button>
     </div>
   );

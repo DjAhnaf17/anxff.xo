@@ -27,11 +27,14 @@ const Navbar = ({ openResume, openPalette, theme, toggleTheme }: NavbarProps) =>
   useEffect(() => {
     const handleResize = () => window.innerWidth >= 992 && setIsOpen(false);
     const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
     window.addEventListener("resize", handleResize);
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("keydown", handleKey);
     return () => {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", handleKey);
     };
   }, []);
 
@@ -121,36 +124,68 @@ const Navbar = ({ openResume, openPalette, theme, toggleTheme }: NavbarProps) =>
       {/* Mobile */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="w-100 d-lg-none overflow-hidden"
-          >
-            <div className="container py-4">
-              <ul className="navbar-nav gap-3 text-center">
-                {navLinks.map((link) => (
-                  <li className="nav-item" key={link.name}>
-                    <a className={`nav-link fs-4 ${active === link.href ? "active-link" : ""}`} href={link.href} onClick={() => setIsOpen(false)}>
-                      {link.name}
-                    </a>
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setIsOpen(false)}
+              className="d-lg-none position-fixed start-0 end-0 bottom-0"
+              style={{
+                top: "64px",
+                backgroundColor: "rgba(0, 0, 0, 0.55)",
+                backdropFilter: "blur(6px)",
+                zIndex: -1,
+              }}
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="w-100 d-lg-none overflow-hidden"
+              style={{
+                backgroundColor: "var(--primary-bg)",
+                borderTop: "1px solid var(--card-border)",
+                borderBottom: "1px solid var(--border-color)",
+                boxShadow: "0 20px 45px rgba(0, 0, 0, 0.55)",
+              }}
+            >
+              <div className="container py-4">
+                <ul className="navbar-nav gap-2 text-center">
+                  {navLinks.map((link) => (
+                    <li className="nav-item" key={link.name}>
+                      <a
+                        className={`nav-link fs-5 py-2 ${active === link.href ? "active-link" : ""}`}
+                        href={link.href}
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {link.name}
+                      </a>
+                    </li>
+                  ))}
+                  <li className="nav-item pt-2">
+                    <button
+                      onClick={() => {
+                        setIsOpen(false);
+                        openResume();
+                      }}
+                      className="btn rounded-pill px-4 py-2 fw-semibold"
+                      style={{
+                        backgroundColor: "var(--accent-neon)",
+                        color: "#050505",
+                        fontSize: "1rem",
+                      }}
+                    >
+                      View Résumé
+                    </button>
                   </li>
-                ))}
-                <li className="nav-item">
-                  <button
-                    onClick={() => {
-                      setIsOpen(false);
-                      openResume();
-                    }}
-                    className="btn nav-link fs-4 text-neon w-100"
-                  >
-                    Résumé
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </motion.div>
+                </ul>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </motion.nav>

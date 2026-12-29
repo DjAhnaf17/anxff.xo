@@ -65,11 +65,56 @@ p {
   font-size: calc(3rem + 3vw); /* Scales down on mobile, up on large screens */
 }
 
+/* Floating corner action buttons (Chat & Terminal) */
+.fab-btn {
+  width: 56px;
+  height: 56px;
+  font-size: 22px;
+}
+.fab-terminal {
+  bottom: 20px;
+  right: 20px;
+}
+.chat-widget-container {
+  bottom: 20px;
+  left: 20px;
+}
 @media (max-width: 576px) {
-  .chat-widget-container {
-    bottom: 15px !important;
-    left: 15px !important;
+  .fab-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    opacity: 0.9;
   }
+  .fab-terminal {
+    bottom: 12px !important;
+    right: 12px !important;
+  }
+  .chat-widget-container {
+    bottom: 12px !important;
+    left: 12px !important;
+  }
+  body {
+    padding-bottom: 64px;
+  }
+}
+
+/* Live-only filter toggle */
+.live-toggle .live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-neon);
+  display: inline-block;
+}
+.live-toggle.is-on {
+  border-color: var(--accent-neon);
+  background: rgba(57, 255, 20, 0.14);
+  color: var(--accent-neon);
+}
+[data-theme='light'] .live-toggle.is-on {
+  background: rgba(31, 204, 8, 0.14);
+  color: #137a05;
 }
 
 /* Force pure black text in Light Mode for primary typography */

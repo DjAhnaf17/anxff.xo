@@ -1,11 +1,22 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaPaperPlane, FaEnvelope, FaMapMarkerAlt, FaCheckCircle, FaPhone } from "react-icons/fa";
+import { FaPaperPlane, FaEnvelope, FaMapMarkerAlt, FaCheckCircle, FaPhone, FaCopy, FaCheck } from "react-icons/fa";
 import Magnetic from "./Magnetic";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("jawwadahnaf04@gmail.com");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -85,7 +96,18 @@ const ContactSection = () => {
               </div>
               <div>
                 <h5 className="mb-0 text-adaptive">Email</h5>
-                <a href="mailto:jawwadahnaf04@gmail.com" className="text-muted text-decoration-none">jawwadahnaf04@gmail.com</a>
+                <div className="d-flex align-items-center gap-2 flex-wrap">
+                  <a href="mailto:jawwadahnaf04@gmail.com" className="text-muted-2 text-decoration-none">jawwadahnaf04@gmail.com</a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="btn btn-sm py-0 px-2 rounded-pill d-inline-flex align-items-center gap-1"
+                    style={{ border: "1px solid var(--card-border)", fontSize: "0.75rem", color: copied ? "var(--accent-neon)" : "var(--muted)" }}
+                    aria-label="Copy email address"
+                  >
+                    {copied ? <><FaCheck size={10} /> Copied</> : <><FaCopy size={10} /> Copy</>}
+                  </button>
+                </div>
               </div>
             </motion.div>
             
@@ -95,7 +117,7 @@ const ContactSection = () => {
               </div>
               <div>
                 <h5 className="mb-0 text-adaptive">Phone</h5>
-                <a href="tel:+918870073991" className="text-muted text-decoration-none">+91 8870073991</a>
+                <a href="tel:+918870073991" className="text-muted-2 text-decoration-none">+91 8870073991</a>
               </div>
             </motion.div>
 
@@ -105,7 +127,7 @@ const ContactSection = () => {
               </div>
               <div>
                 <h5 className="mb-0 text-adaptive">Location</h5>
-                <span className="text-muted">Tamil Nadu, India · Open to remote</span>
+                <span className="text-muted-2">Tamil Nadu, India · Open to remote</span>
               </div>
             </motion.div>
           </motion.div>
@@ -158,7 +180,11 @@ const ContactSection = () => {
 
                     <div className="row g-4">
                       <div className="col-md-6 custom-input-group mb-0">
+                        <label htmlFor="contact-name" className="visually-hidden">Your Name</label>
                         <input 
+                          id="contact-name"
+                          name="name"
+                          autoComplete="name"
                           type="text" 
                           className="custom-input w-100 d-block" 
                           placeholder="Your Name" 
@@ -169,7 +195,11 @@ const ContactSection = () => {
                         <span className="input-highlight"></span>
                       </div>
                       <div className="col-md-6 custom-input-group mb-0">
+                        <label htmlFor="contact-email" className="visually-hidden">Your Email</label>
                         <input 
+                          id="contact-email"
+                          name="email"
+                          autoComplete="email"
                           type="email" 
                           className="custom-input w-100 d-block" 
                           placeholder="Your Email" 
@@ -180,7 +210,10 @@ const ContactSection = () => {
                         <span className="input-highlight"></span>
                       </div>
                       <div className="col-12 custom-input-group mb-4">
+                        <label htmlFor="contact-message" className="visually-hidden">Message</label>
                         <textarea 
+                          id="contact-message"
+                          name="message"
                           className="custom-input w-100 d-block" 
                           rows={4} 
                           placeholder="Tell me about your project..." 
@@ -197,9 +230,9 @@ const ContactSection = () => {
                       <Magnetic>
                         <button 
                           type="submit" 
-                          className="btn text-white fw-bold py-3 px-5 d-flex align-items-center gap-2 border-0 shadow-lg"
+                          className="btn fw-bold py-3 px-5 d-flex align-items-center gap-2 border-0 shadow-lg"
                           disabled={status === "loading"}
-                          style={{ borderRadius: "50px", backgroundColor: "var(--accent-neon)", transition: "all 0.3s ease" }}
+                          style={{ borderRadius: "50px", backgroundColor: "var(--accent-neon)", color: "#050505", transition: "all 0.3s ease" }}
                         >
                           {status === "loading" ? (
                             <><span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Sending Orbit...</>

@@ -95,22 +95,18 @@ const Terminal = () => {
   return (
     <>
       <motion.button
-        className="btn btn-outline-success rounded-circle shadow-lg"
+        className="btn btn-outline-success rounded-circle shadow-lg fab-btn fab-terminal"
         style={{
           position: "fixed",
-          bottom: "30px",
-          right: "30px",
-          width: "60px",
-          height: "60px",
           zIndex: 9999,
           backgroundColor: "#000",
           fontFamily: "monospace",
-          fontSize: "24px"
         }}
         whileHover={{ scale: 1.1, boxShadow: "0px 0px 15px #198754" }}
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsOpen(!isOpen)}
         title="Open Hacker Terminal"
+        aria-label="Open Hacker Terminal"
       >
         &gt;_
       </motion.button>

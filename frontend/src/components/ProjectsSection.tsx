@@ -105,10 +105,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
 const ProjectsSection = () => {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+  const [liveOnly, setLiveOnly] = useState(false);
 
   const visible = useMemo(
-    () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
-    [filter]
+    () =>
+      projects.filter(
+        (p) => (filter === "All" || p.category === filter) && (!liveOnly || Boolean(p.live))
+      ),
+    [filter, liveOnly]
   );
 
   const counts = useMemo(() => {
@@ -116,6 +120,8 @@ const ProjectsSection = () => {
     projects.forEach((p) => (c[p.category] = (c[p.category] ?? 0) + 1));
     return c;
   }, []);
+
+  const liveCount = useMemo(() => projects.filter((p) => Boolean(p.live)).length, []);
 
   return (
     <section id="projects" className="py-5">
@@ -128,7 +134,7 @@ const ProjectsSection = () => {
         />
 
         <LayoutGroup>
-          <div className="d-flex flex-wrap justify-content-center gap-2 mb-5" role="tablist" aria-label="Filter projects">
+          <div className="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-5" role="tablist" aria-label="Filter projects">
             {FILTERS.filter((f) => counts[f]).map((f) => (
               <button
                 key={f}
@@ -142,6 +148,15 @@ const ProjectsSection = () => {
                 {f} <span className="opacity-50 ms-1">{counts[f]}</span>
               </button>
             ))}
+            <button
+              type="button"
+              aria-pressed={liveOnly}
+              onClick={() => setLiveOnly((v) => !v)}
+              className={`chip live-toggle d-inline-flex align-items-center gap-2 ${liveOnly ? "is-on" : ""}`}
+            >
+              <span className="live-dot" aria-hidden="true" />
+              Live only <span className="opacity-50">{liveCount}</span>
+            </button>
           </div>
 
           <motion.div layout className="project-grid">

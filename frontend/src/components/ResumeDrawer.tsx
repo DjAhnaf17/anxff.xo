@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { FaDownload, FaTimes } from "react-icons/fa";
+import { FaDownload, FaExternalLinkAlt, FaTimes } from "react-icons/fa";
 import Magnetic from "./Magnetic";
 
 interface Props {
@@ -44,12 +44,17 @@ export default function ResumeDrawer({ isOpen, onClose }: Props) {
               </object>
             </div>
 
-            <div className="mt-4 text-center">
+            <div className="mt-4 d-flex flex-wrap justify-content-center gap-3">
               <Magnetic>
                 <a href="/Ahnaf.pdf" download="Ahnaf_Resume.pdf" className="text-decoration-none">
-                  <button className="btn btn-info fw-bold py-3 px-5 shadow-lg d-flex align-items-center gap-2 m-auto rounded-pill transition" style={{ fontSize: "1.1rem" }}>
+                  <button className="btn fw-bold py-2 px-4 shadow-lg d-flex align-items-center gap-2 rounded-pill transition" style={{ fontSize: "1rem", backgroundColor: "var(--accent-neon)", color: "#050505" }}>
                     <FaDownload /> Download PDF
                   </button>
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a href="/Ahnaf.pdf" target="_blank" rel="noreferrer" className="btn btn-outline-light fw-semibold py-2 px-4 d-flex align-items-center gap-2 rounded-pill transition" style={{ fontSize: "1rem" }}>
+                  <FaExternalLinkAlt size={13} /> Open PDF
                 </a>
               </Magnetic>
             </div>
