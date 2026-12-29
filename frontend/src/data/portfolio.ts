@@ -12,7 +12,7 @@ export const profile = {
     "I build intelligent systems end-to-end: from data pipelines and model training to the product people actually use.",
   about: [
     "I'm a Data Science postgraduate student at Loyola College (9.14 GPA in my first semester), building on a B.Sc. in Data Science where I graduated as a University Rank Holder (8.96 CGPA).",
-    "My work spans deep learning (fine-tuned transformers for emotion and stress detection), RAG and agentic AI workflows, graph neural networks, classical ML, and the full-stack products that put those models in front of people, from Flask and FastAPI backends to React and Next.js frontends.",
+    "My work spans deep learning (fine-tuned transformers for emotion and stress detection), multimodal RAG and agentic AI workflows, graph neural networks, explainable ML, and the full-stack products that put those models in front of people, from FastAPI and Flask backends to React and Next.js frontends.",
     "Before my master's, I spent three years as a Technical Trainer teaching Python, C, C++ and Java to 300+ students, and worked as a Data Analyst Intern building ETL pipelines and Power BI dashboards.",
   ],
   email: "jawwadahnaf04@gmail.com",
@@ -43,20 +43,22 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "MindFree",
-    tagline: "AI-powered mental wellness assistant",
+    title: "Med-Predict",
+    tagline: "AI symptom triage, multimodal scanning & clinical platform",
     description:
-      "Detects stress level and emotional state from free text using fine-tuned transformer models, then recommends a personalised coping technique (guided breathing, grounding, calming sounds) that adapts to user feedback.",
+      "A full-stack healthcare research platform uniting a 3D public showcase, patient AI workspace, doctor consultation suite, and admin command center—with XGBoost symptom triage (41 diseases · 131 symptoms), hybrid RAG, Gemini 2.5 Flash vision scanning, WebRTC video visits, and tamper-evident signed prescriptions.",
     highlights: [
-      "Fine-tuned DistilBERT & RoBERTa for emotion + stress classification",
-      "Mood tracking, adaptive recommendations and crisis helpline support",
-      "Accompanied by a research paper on methodology and evaluation",
+      "XGBoost (41 diseases · 131 symptoms) paired with hybrid BM25/ChromaDB RAG, citations & LangGraph chat (optional MedGemma)",
+      "Gemini 2.5 Flash lab/prescription scanner (zero raw storage), Sam AI companion & 41-condition well-being plan",
+      "Doctor portal with AI pre-visit brief, SOAP note drafter, WebRTC visits & HMAC-SHA256 QR-signed prescriptions",
+      "Admin copilot, interactive 3D Chennai specialist map, Supabase PostgreSQL + RLS & hardened OTP/session auth",
     ],
-    tech: ["PyTorch", "Hugging Face", "FastAPI", "React", "NLP"],
-    category: "Deep Learning",
-    repo: "https://github.com/DjAhnaf17/MindFree",
+    tech: ["Next.js", "TypeScript", "FastAPI", "XGBoost", "LangGraph", "Gemini 2.5", "Supabase", "Prisma"],
+    category: "Machine Learning",
+    repo: "https://github.com/DjAhnaf17/Med-Predict",
+    live: "https://med-predict-psi.vercel.app",
     featured: true,
-    status: "Research",
+    status: "Live",
     year: "2026",
   },
   {
@@ -77,19 +79,19 @@ export const projects: Project[] = [
     year: "2026",
   },
   {
-    title: "Med-Predict",
-    tagline: "Full-stack AI symptom triage & clinical workflow app",
+    title: "THADAM (தடம்)",
+    tagline: "Offline AI digital investigation intelligence showcase",
     description:
-      "A research healthcare platform combining XGBoost symptom classification, hybrid BM25/ChromaDB evidence retrieval, a LangGraph conversational triage flow, and doctor–patient report sharing and appointments.",
+      "Interactive animated showcase for a sovereign, local-first AI investigation platform built with our team for the TN Police Hackathon 2026—turning fragmented cybercrime evidence (CDR, IPDR, CAF, bank statements) into verifiable, Tamil/English investigative intelligence.",
     highlights: [
-      "XGBoost classifier paired with hybrid BM25 + ChromaDB RAG (reciprocal rank fusion)",
-      "LangGraph streaming AI chat for symptom clarification and cited evidence (optional MedGemma)",
-      "Next.js App Router, Prisma & SQLite for OTP auth, saved reports and appointments",
+      "Showcases 9-agent LangGraph orchestration running 100% offline via llama.cpp & PostgreSQL",
+      "Read-only SHA-256 evidence integrity, append-only audit logs & human-in-the-loop checkpoints",
+      "Interactive 3D constellation & scroll choreography built with Three.js, GSAP ScrollTrigger & Anime.js",
     ],
-    tech: ["Next.js", "TypeScript", "FastAPI", "XGBoost", "LangGraph", "ChromaDB"],
-    category: "Machine Learning",
-    repo: "https://github.com/DjAhnaf17/Med-Predict",
-    live: "https://med-predict-psi.vercel.app",
+    tech: ["Three.js", "GSAP", "Anime.js", "LangGraph", "llama.cpp", "FastAPI"],
+    category: "Deep Learning",
+    repo: "https://github.com/DjAhnaf17/Thadam-Digital-Investigation-Intelligence",
+    live: "https://djahnaf17.github.io/Thadam-Digital-Investigation-Intelligence/",
     featured: true,
     status: "Live",
     year: "2026",
@@ -109,6 +111,39 @@ export const projects: Project[] = [
     repo: "https://github.com/DjAhnaf17/royalhajjumrahservices",
     live: "https://royal-hajj-umrah.vercel.app",
     status: "Live",
+    year: "2026",
+  },
+  {
+    title: "MindFree",
+    tagline: "AI-powered mental wellness assistant",
+    description:
+      "Detects stress level and emotional state from free text using fine-tuned transformer models, then recommends a personalised coping technique (guided breathing, grounding, calming sounds) that adapts to user feedback.",
+    highlights: [
+      "Fine-tuned DistilBERT & RoBERTa for emotion + stress classification",
+      "Mood tracking, adaptive recommendations and crisis helpline support",
+      "Accompanied by a research paper on methodology and evaluation",
+    ],
+    tech: ["PyTorch", "Hugging Face", "FastAPI", "React", "NLP"],
+    category: "Deep Learning",
+    repo: "https://github.com/DjAhnaf17/MindFree",
+    featured: true,
+    status: "Research",
+    year: "2026",
+  },
+  {
+    title: "FinVerse AI",
+    tagline: "Explainable multi-model financial risk platform",
+    description:
+      "An explainable financial risk platform unifying credit risk scoring (XGBoost/LightGBM vs. Tabular NN + SHAP), imbalanced fraud detection, market volatility forecasting, and loan default survival analysis in one transparent, regulator-ready web app.",
+    highlights: [
+      "Credit risk scoring comparing XGBoost/LightGBM vs. Tabular NN with SHAP explanations",
+      "Imbalanced fraud detection using autoencoders, SMOTE & focal loss",
+      "Volatility forecasting (LSTM/GRU/TFT) and default survival analysis (DeepSurv)",
+    ],
+    tech: ["XGBoost", "LightGBM", "PyTorch", "SHAP", "LSTM / TFT", "DeepSurv"],
+    category: "Machine Learning",
+    repo: "https://github.com/DjAhnaf17/FinVerse-AI",
+    status: "In Progress",
     year: "2026",
   },
   {
@@ -272,7 +307,7 @@ export const experience: TimelineEntry[] = [
 ];
 
 export const stats = [
-  { value: 11, suffix: "+", label: "Projects shipped" },
+  { value: 13, suffix: "+", label: "Projects built" },
   { value: 9.14, decimals: 2, label: "M.Sc. GPA (Sem 1)" },
   { value: 3, suffix: "+", label: "Years teaching" },
   { value: 300, suffix: "+", label: "Students mentored" },

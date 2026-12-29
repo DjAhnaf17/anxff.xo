@@ -65,7 +65,7 @@ const Terminal = () => {
         );
         break;
       case "skills":
-        output = "Python, PyTorch, Hugging Face, XGBoost, LangGraph, ChromaDB, RAG, Scikit-learn, Pandas, SQL, Power BI, FastAPI, Flask, Prisma, PostgreSQL (pgvector), Supabase, React, Next.js, TypeScript, Three.js, MapLibre GL.";
+        output = "Python, PyTorch, Hugging Face, XGBoost, LightGBM, SHAP, LangGraph, Gemini 2.5, ChromaDB, RAG, Scikit-learn, Pandas, SQL, Power BI, FastAPI, Flask, Prisma, PostgreSQL (pgvector), Supabase, WebRTC, React, Next.js, TypeScript, Tailwind CSS, Three.js, GSAP, MapLibre GL, Leaflet.";
         break;
       case "contact":
         output = `${profile.email} · ${profile.phone}`;
